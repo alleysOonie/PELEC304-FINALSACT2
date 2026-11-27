@@ -1,0 +1,38 @@
+{% extends 'students/base.html' %}
+{% block title %}{{ title }} | Campus{% endblock %}
+{% block breadcrumb %}{{ title }}{% endblock %}
+{% block content %}
+<div class="form-page">
+    <div class="form-heading">
+        <a href="{% url 'dashboard' %}" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+        <h1>{{ title }}</h1>
+        <p>Fill in the student's information accurately.</p>
+    </div>
+
+    <form method="POST" class="enrollment-form">
+        {% csrf_token %}
+        <div class="form-section-title">
+            <i class="fa-solid fa-clipboard-list"></i>
+            <div><h3>Student Registration Information</h3><p>Academic, personal, educational, and guardian details</p></div>
+        </div>
+
+        {% if form.non_field_errors %}<div class="field-error">{{ form.non_field_errors }}</div>{% endif %}
+
+        <div class="form-grid">
+            {% for field in form %}
+            <div class="form-field {% if field.name == 'address' or field.name == 'previous_school_address' or field.name == 'guardian_address' %}wide-field{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span> *</span>{% endif %}</label>
+                {{ field }}
+                {% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}
+                {% if field.errors %}<small class="field-error">{{ field.errors|striptags }}</small>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'dashboard' %}" class="cancel-btn">Cancel</a>
+            <button type="submit" class="primary-btn"><i class="fa-solid fa-check"></i> Save Student Information</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

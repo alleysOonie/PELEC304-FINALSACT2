@@ -1,0 +1,88 @@
+{% extends 'students/base.html' %}
+{% block title %}Dashboard | Campus{% endblock %}
+{% block breadcrumb %}Dashboard{% endblock %}
+{% block content %}
+<section class="welcome-section">
+    <div>
+        <p class="welcome-small">WELCOME BACK, ADMINISTRATOR</p>
+        <h1>Hello, Administrator! <span>✦</span></h1>
+        <p class="welcome-description">Manage student records and explore enrollment information.</p>
+    </div>
+    <a href="{% url 'enroll_student' %}" class="primary-btn"><i class="fa-solid fa-plus"></i> Enroll New Student</a>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon sage"><i class="fa-solid fa-users"></i></div><span class="stat-caption">Student Records</span></div>
+        <h2>{{ total_students }}</h2><p>Total Students</p>
+    </div>
+    <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon green"><i class="fa-solid fa-user-check"></i></div><span class="stat-caption">Active Records</span></div>
+        <h2>{{ enrolled_students }}</h2><p>Officially Enrolled</p>
+    </div>
+    <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon beige"><i class="fa-regular fa-clock"></i></div><span class="stat-caption">For Review</span></div>
+        <h2>{{ pending_students }}</h2><p>Pending Enrollment</p>
+    </div>
+    <div class="stat-card dark-stat">
+        <div class="stat-top"><div class="stat-icon dark-icon"><i class="fa-solid fa-book-open"></i></div><span class="stat-caption">College Programs</span></div>
+        <h2>{{ total_programs }}</h2><p>Available Programs</p>
+    </div>
+</section>
+
+<section class="directory-section">
+    <div class="section-heading">
+        <div><h2>Student Directory</h2><p>Browse and manage registered college students.</p></div>
+        <span class="student-count">{{ students|length }} Students</span>
+    </div>
+
+    <form method="GET" class="filter-bar">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" name="search" placeholder="Search student name or ID..." value="{{ search }}">
+        </div>
+        <select name="program" class="filter-select">
+            <option value="">All Programs</option>
+            {% for code, name in programs %}
+                <option value="{{ code }}" {% if selected_program == code %}selected{% endif %}>{{ code }}</option>
+            {% endfor %}
+        </select>
+        <select name="status" class="filter-select">
+            <option value="">All Status</option>
+            <option value="Officially Enrolled" {% if selected_status == 'Officially Enrolled' %}selected{% endif %}>Officially Enrolled</option>
+            <option value="Pending" {% if selected_status == 'Pending' %}selected{% endif %}>Pending</option>
+            <option value="Incomplete" {% if selected_status == 'Incomplete' %}selected{% endif %}>Incomplete</option>
+        </select>
+        <button type="submit" class="filter-btn">Filter</button>
+    </form>
+
+    <div class="student-grid">
+        {% for student in students %}
+        <a href="{% url 'student_profile' student.pk %}" class="student-card">
+            <div class="student-card-top">
+                <div class="student-avatar">{{ student.first_name|first|upper }}{{ student.last_name|first|upper }}</div>
+                <span class="status {% if student.enrollment_status == 'Officially Enrolled' %}status-enrolled{% elif student.enrollment_status == 'Pending' %}status-pending{% else %}status-incomplete{% endif %}">
+                    {{ student.enrollment_status }}
+                </span>
+            </div>
+            <div class="student-info">
+                <h3>{{ student.full_name }}</h3>
+                <p class="student-id">{{ student.student_number }}</p>
+            </div>
+            <div class="student-details">
+                <div><i class="fa-solid fa-graduation-cap"></i><span>{{ student.get_program_display }}</span></div>
+                <div><i class="fa-regular fa-calendar"></i><span>{{ student.year_level }}</span></div>
+            </div>
+            <div class="card-footer"><span>View Student Profile</span><i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+        {% empty %}
+        <div class="empty-state">
+            <i class="fa-solid fa-user-graduate"></i>
+            <h3>No students found</h3>
+            <p>Try another search or enroll a new student.</p>
+            <a href="{% url 'enroll_student' %}" class="primary-btn">Enroll Student</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

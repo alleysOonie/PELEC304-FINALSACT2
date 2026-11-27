@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}College Enrollment System{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'students/css/style.css' %}">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div><h3>Campus</h3><small>ENROLLMENT SYSTEM</small></div>
+        </div>
+
+        <div class="nav-label">MENU</div>
+        <nav>
+            <a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <i class="fa-solid fa-house"></i><span>Dashboard</span>
+            </a>
+            <a href="{% url 'enroll_student' %}" class="nav-link {% if request.resolver_match.url_name == 'enroll_student' %}active{% endif %}">
+                <i class="fa-solid fa-user-plus"></i><span>Enrollment</span>
+            </a>
+        </nav>
+
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-avatar">A</div>
+            <div><strong>Administrator</strong><small>Enrollment Office</small></div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <p class="breadcrumb">College Enrollment / {% block breadcrumb %}Dashboard{% endblock %}</p>
+            <div class="topbar-right">
+                <div class="top-icon"><i class="fa-regular fa-bell"></i></div>
+                <div class="top-avatar">A</div>
+            </div>
+        </header>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+        <footer class="footer">© 2026 Campus Enrollment System. All rights reserved.</footer>
+    </main>
+</div>
+<script src="{% static 'students/js/main.js' %}"></script>
+</body>
+</html>

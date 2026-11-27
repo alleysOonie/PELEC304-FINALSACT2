@@ -1,0 +1,76 @@
+{% extends 'students/base.html' %}
+{% block title %}{{ student.full_name }} | Student Profile{% endblock %}
+{% block breadcrumb %}Student Profile{% endblock %}
+{% block content %}
+<div class="back-row">
+    <a href="{% url 'dashboard' %}" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Students</a>
+    <a href="{% url 'edit_student' student.pk %}" class="primary-btn"><i class="fa-solid fa-pen"></i> Edit Student</a>
+</div>
+
+<section class="profile-header">
+    <div class="profile-avatar">{{ student.first_name|first|upper }}{{ student.last_name|first|upper }}</div>
+    <div class="profile-title">
+        <div class="profile-badges">
+            <span class="id-badge">{{ student.student_number }}</span>
+            <span class="status status-enrolled">{{ student.enrollment_status }}</span>
+        </div>
+        <h1>{{ student.full_name }}</h1>
+        <p>{{ student.get_program_display }} • {{ student.year_level }}</p>
+    </div>
+    <div class="academic-term">
+        <small>ACADEMIC TERM</small>
+        <h3>{{ student.semester }}</h3>
+        <p>{{ student.academic_year }}</p>
+    </div>
+</section>
+
+<section class="profile-content">
+    <div class="profile-section">
+        <h3><i class="fa-solid fa-graduation-cap"></i> Academic Enrollment Details</h3>
+        <div class="information-grid">
+            <div class="info-item"><label>Student Number</label><strong>{{ student.student_number }}</strong></div>
+            <div class="info-item"><label>Course / Degree Program</label><strong>{{ student.get_program_display }}</strong></div>
+            <div class="info-item"><label>Current Year Level</label><strong>{{ student.year_level }}</strong></div>
+            <div class="info-item"><label>Enrollment Status</label><strong class="green-text">{{ student.enrollment_status }}</strong></div>
+            <div class="info-item"><label>Date Registered</label><strong>{{ student.date_registered|date:"F d, Y" }}</strong></div>
+            <div class="info-item"><label>Academic Year</label><strong>{{ student.academic_year }}</strong></div>
+            <div class="info-item"><label>Semester</label><strong>{{ student.semester }}</strong></div>
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <h3><i class="fa-solid fa-user"></i> Personal Information</h3>
+        <div class="information-grid">
+            <div class="info-item"><label>Full Legal Name</label><strong>{{ student.full_name }}</strong></div>
+            <div class="info-item"><label>Gender</label><strong>{{ student.gender }}</strong></div>
+            <div class="info-item"><label>Date of Birth</label><strong>{{ student.birth_date|date:"F d, Y" }}</strong></div>
+            <div class="info-item"><label>Nationality</label><strong>{{ student.nationality }}</strong></div>
+            <div class="info-item"><label>Email Address</label><strong>{{ student.email }}</strong></div>
+            <div class="info-item"><label>Contact Number</label><strong>{{ student.contact_number }}</strong></div>
+            <div class="info-item"><label>Civil Status</label><strong>{{ student.civil_status }}</strong></div>
+            <div class="info-item"><label>Religion</label><strong>{{ student.religion|default:"Not specified" }}</strong></div>
+            <div class="info-item full-width"><label>Complete Address</label><strong>{{ student.address }}</strong></div>
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <h3><i class="fa-solid fa-school"></i> Educational Background</h3>
+        <div class="information-grid">
+            <div class="info-item"><label>Previous School</label><strong>{{ student.previous_school }}</strong></div>
+            <div class="info-item"><label>Last Grade Level</label><strong>{{ student.last_grade_level|default:"Not specified" }}</strong></div>
+            <div class="info-item"><label>Previous School Year</label><strong>{{ student.last_school_year|default:"Not specified" }}</strong></div>
+            <div class="info-item full-width"><label>Previous School Address</label><strong>{{ student.previous_school_address|default:"Not specified" }}</strong></div>
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <h3><i class="fa-solid fa-people-roof"></i> Parent / Guardian Information</h3>
+        <div class="information-grid">
+            <div class="info-item"><label>Guardian's Full Name</label><strong>{{ student.guardian_name }}</strong></div>
+            <div class="info-item"><label>Relationship</label><strong>{{ student.guardian_relationship }}</strong></div>
+            <div class="info-item"><label>Contact Number</label><strong>{{ student.guardian_contact }}</strong></div>
+            <div class="info-item full-width"><label>Guardian's Address</label><strong>{{ student.guardian_address|default:"Not specified" }}</strong></div>
+        </div>
+    </div>
+</section>
+{% endblock %}
